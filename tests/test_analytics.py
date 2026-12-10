@@ -27,7 +27,7 @@ def test_calculate_period_return_known_value():
 def test_calculate_period_return_single_element(): 
     prices = [{"close": 250.0}] 
     result = calculate_period_return(prices) 
-    assert result == pytest.approx(3.0)
+    assert result == pytest.approx(0.0)
 
 def test_calculate_period_return_invalid_close_raises(): 
     prices = [{"close": "invalid"}, {"close": 100.0}] 
