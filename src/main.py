@@ -57,7 +57,7 @@ def build_market_snapshot():
 
     provider_label = (
         "Bloomberg - LIVE"
-        if ACCESS_MODE == "LIVE"
+        if BLOOMBERG_MODE == "LIVE"
         else "Bloomberg stage - APPROVED_SAMPLE"
     )
     return {
