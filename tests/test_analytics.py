@@ -1,5 +1,7 @@
 import pytest
+
 from analytics import align_series, calculate_period_return
+
 
 def test_align_series_nominal(): 
     instrument = [ 
