@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
@@ -8,7 +8,6 @@ from analytics import (
     calculate_relative_performance,
 )
 from providers.bloomberg_provider import fetch_bloomberg_prices
-
 
 DATA_DIR = Path("data/sample")
 
@@ -41,19 +40,18 @@ def build_market_snapshot():
         benchmark_prices,
     )
 
-    instrument_return = calculate_period_return(
-        aligned_instrument
-    )
-    benchmark_return = calculate_period_return(
-        aligned_benchmark
-    )
+    instrument_return = calculate_period_return(aligned_instrument)
+    benchmark_return = calculate_period_return(aligned_benchmark)
     relative_performance = calculate_relative_performance(
         instrument_return,
         benchmark_return,
     )
 
+    provider_label = (
+        "Bloomberg - LIVE" if BLOOMBERG_MODE == "LIVE" else "Bloomberg stage - APPROVED_SAMPLE"
+    )
     return {
-        "provider": f"Bloomberg stage - {BLOOMBERG_MODE}",
+        "provider": f"Bloomberg stage - {provider_label}",
         "lookback": LOOKBACK_LABEL,
         "interval": INTERVAL_LABEL,
         "instrument": {
@@ -92,10 +90,7 @@ def print_market_snapshot(snapshot):
     print(f"Period     : {snapshot['lookback']}")
     print(f"Interval   : {snapshot['interval']}")
     print(f"Common observations : {len(instrument_base_100)}")
-    print(
-        f"From {instrument_base_100[0]['date']} "
-        f"to {instrument_base_100[-1]['date']}"
-    )
+    print(f"From {instrument_base_100[0]['date']} to {instrument_base_100[-1]['date']}")
     print()
     print(f"Instrument return : {snapshot['instrument_return']:.2f}%")
     print(f"Benchmark return  : {snapshot['benchmark_return']:.2f}%")
