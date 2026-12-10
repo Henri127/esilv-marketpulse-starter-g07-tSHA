@@ -55,6 +55,7 @@ performance = html.Div(
 )
 
 figure = go.Figure()
+
 figure.add_trace(
     go.Scatter(
         x=[row["date"] for row in instrument_base_100],
@@ -63,6 +64,7 @@ figure.add_trace(
         name=instrument["ticker"],
     )
 )
+
 figure.add_trace(
     go.Scatter(
         x=[row["date"] for row in benchmark_base_100],

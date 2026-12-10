@@ -51,7 +51,7 @@ def build_market_snapshot():
         "Bloomberg - LIVE" if BLOOMBERG_MODE == "LIVE" else "Bloomberg stage - APPROVED_SAMPLE"
     )
     return {
-        "provider": f"Bloomberg stage - {provider_label}",
+        "provider": provider_label,
         "lookback": LOOKBACK_LABEL,
         "interval": INTERVAL_LABEL,
         "instrument": {
