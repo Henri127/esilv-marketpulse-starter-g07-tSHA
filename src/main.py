@@ -47,8 +47,11 @@ def build_market_snapshot():
         benchmark_return,
     )
 
+    provider_label = (
+        "Bloomberg - LIVE" if BLOOMBERG_MODE == "LIVE" else "Bloomberg stage - APPROVED_SAMPLE"
+    )
     return {
-        "provider": f"Bloomberg stage - {BLOOMBERG_MODE}",
+        "provider": provider_label,
         "lookback": LOOKBACK_LABEL,
         "interval": INTERVAL_LABEL,
         "instrument": {
