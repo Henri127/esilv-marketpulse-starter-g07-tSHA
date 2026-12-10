@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-
 from analytics import (
     align_series,
     calculate_base_100,
