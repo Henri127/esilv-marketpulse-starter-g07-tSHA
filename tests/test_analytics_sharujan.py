@@ -44,3 +44,10 @@ def test_align_series_keeps_common_dates_only():
 def test_calculate_period_return_empty_list_raises():
     with pytest.raises(IndexError):
         calculate_period_return([])
+
+
+def test_calculate_average_close_nominal():
+    from analytics import calculate_average_close
+
+    prices = [row("2026-09-01", 100.0), row("2026-09-02", 110.0)]
+    assert calculate_average_close(prices) == pytest.approx(105.0)
