@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ needs.version.outputs.next }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,5 +41,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$TAG" -m "Release $TAG"
-          git push origin "$TAG"
+          gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
