@@ -1,19 +1,17 @@
 import json
 from pathlib import Path
 
-
 # Canonical MarketPulse ticker -> Bloomberg identifier (TD09 mapping)
 BLOOMBERG_IDENTIFIERS = {
     "AAPL": "AAPL US Equity",
     "SP500": "SPX Index",
 }
 
-REFERENCE_SAMPLE = Path(
-    "data/sample/bloomberg_reference_sample.json"
-)
+REFERENCE_SAMPLE = Path("data/sample/bloomberg_reference_sample.json")
 
 
 # ---------- APPROVED_SAMPLE path ----------
+
 
 def load_bloomberg_reference_sample(
     path=REFERENCE_SAMPLE,
@@ -27,16 +25,10 @@ def find_reference_series(
     provider_identifier,
 ):
     for series in payload["series"]:
-        if (
-            series["provider_identifier"]
-            == provider_identifier
-        ):
+        if series["provider_identifier"] == provider_identifier:
             return series
 
-    raise ValueError(
-        "Approved Bloomberg-stage series not found: "
-        f"{provider_identifier}"
-    )
+    raise ValueError(f"Approved Bloomberg-stage series not found: {provider_identifier}")
 
 
 def normalize_reference_series(series):
@@ -45,15 +37,17 @@ def normalize_reference_series(series):
     rows = []
 
     for observation in series["observations"]:
-        rows.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return rows
 
@@ -72,6 +66,7 @@ def fetch_approved_sample_prices(
 
 
 # ---------- LIVE boundary (not available in this environment) ----------
+
 
 def fetch_raw_bloomberg_history(
     identifier,
@@ -93,6 +88,7 @@ def normalize_bloomberg_history(
 
 # ---------- Provider entry point ----------
 
+
 def fetch_bloomberg_prices(
     canonical_ticker,
     mode="APPROVED_SAMPLE",
@@ -102,6 +98,4 @@ def fetch_bloomberg_prices(
     if mode == "APPROVED_SAMPLE":
         return fetch_approved_sample_prices(identifier)
 
-    raise ValueError(
-        f"Bloomberg access mode not available: {mode}"
-    )
+    raise ValueError(f"Bloomberg access mode not available: {mode}")
