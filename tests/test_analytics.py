@@ -1,6 +1,11 @@
 import pytest
 
-from analytics import align_series, calculate_period_return
+from analytics import (
+    align_series,
+    calculate_base_100,
+    calculate_period_return,
+    calculate_relative_performance,
+)
 
 
 def test_align_series_nominal():
@@ -32,9 +37,20 @@ def test_calculate_period_return_single_element():
     prices = [{"close": 250.0}]
     result = calculate_period_return(prices)
     assert result == pytest.approx(0.0)
-
+    
+def row(date, close, ticker="AAPL"):
+    return {"date": date, "ticker": ticker, "close": close}
 
 def test_calculate_period_return_invalid_close_raises():
     prices = [{"close": "invalid"}, {"close": 100.0}]
     with pytest.raises(ValueError):
         calculate_period_return(prices)
+
+def test_calculate_relative_performance_known_value():
+    assert calculate_relative_performance(6.48, 2.15) == pytest.approx(4.33)
+    
+def test_calculate_base_100_starts_at_100():
+    prices = [row("2026-09-01", 250.0), row("2026-09-02", 255.0)]
+    result = calculate_base_100(prices)
+    assert result[0]["value"] == pytest.approx(100.0)
+    assert result[1]["value"] == pytest.approx(102.0)
