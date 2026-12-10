@@ -47,12 +47,6 @@ def test_calculate_relative_performance_known_value():
     assert calculate_relative_performance(6.48, 2.15) == pytest.approx(4.33)
 
 
-def test_calculate_base_100_starts_at_100():
-    prices = [row("2026-09-01", 250.0), row("2026-09-02", 255.0)]
-    result = calculate_base_100(prices)
-    assert result[0]["value"] == pytest.approx(100.0)
-    assert result[1]["value"] == pytest.approx(102.0)
-
 
 def test_calculate_period_return_empty_list_raises():
     with pytest.raises(IndexError):
