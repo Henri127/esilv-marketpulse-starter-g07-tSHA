@@ -1,5 +1,5 @@
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
 
@@ -24,14 +24,8 @@ benchmark_base_100 = snapshot["benchmark_base_100"]
 context = html.Div(
     [
         html.P(f"Provider: {provider}"),
-        html.P(
-            f"Instrument: "
-            f"{instrument['ticker']} - {instrument['name']}"
-        ),
-        html.P(
-            f"Benchmark: "
-            f"{benchmark['ticker']} - {benchmark['name']}"
-        ),
+        html.P(f"Instrument: {instrument['ticker']} - {instrument['name']}"),
+        html.P(f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"),
         html.P(f"Lookback: {lookback}"),
         html.P(f"Interval: {interval}"),
     ]
@@ -42,25 +36,19 @@ performance = html.Div(
         html.Div(
             [
                 html.H3("Instrument Return"),
-                html.P(
-                    f"{instrument_return:+.2f}%"
-                ),
+                html.P(f"{instrument_return:+.2f}%"),
             ]
         ),
         html.Div(
             [
                 html.H3("Benchmark Return"),
-                html.P(
-                    f"{benchmark_return:+.2f}%"
-                ),
+                html.P(f"{benchmark_return:+.2f}%"),
             ]
         ),
         html.Div(
             [
                 html.H3("Relative Performance"),
-                html.P(
-                    f"{relative_performance:+.2f} pts"
-                ),
+                html.P(f"{relative_performance:+.2f} pts"),
             ]
         ),
     ]
@@ -69,28 +57,16 @@ performance = html.Div(
 figure = go.Figure()
 figure.add_trace(
     go.Scatter(
-        x=[
-            row["date"]
-            for row in instrument_base_100
-        ],
-        y=[
-            row["value"]
-            for row in instrument_base_100
-        ],
+        x=[row["date"] for row in instrument_base_100],
+        y=[row["value"] for row in instrument_base_100],
         mode="lines",
         name=instrument["ticker"],
     )
 )
 figure.add_trace(
     go.Scatter(
-        x=[
-            row["date"]
-            for row in benchmark_base_100
-        ],
-        y=[
-            row["value"]
-            for row in benchmark_base_100
-        ],
+        x=[row["date"] for row in benchmark_base_100],
+        y=[row["value"] for row in benchmark_base_100],
         mode="lines",
         name=benchmark["ticker"],
     )
